@@ -13,3 +13,7 @@ Thumbs.db
 
 # Dependencies
 vendor/
+
+# Private configuration files
+config.php
+test_db.php
