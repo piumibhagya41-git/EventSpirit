@@ -196,6 +196,18 @@
                             Available
                         </span>
 
+                        <!-- View Details Button -->
+                        <div class="mt-3">
+
+                            <a ng-href="event-details.php?id={{ event.event_id }}"
+                               class="btn btn-primary w-100">
+
+                                View Details
+
+                            </a>
+
+                        </div>
+
                     </div>
 
                 </div>
