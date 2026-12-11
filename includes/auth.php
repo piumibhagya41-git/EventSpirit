@@ -37,9 +37,8 @@ function isAdmin() {
 
 // Require student login
 function requireStudent() {
-
     if (!isLoggedIn() || !isStudent()) {
-        header("Location: login.php");
+        header("Location: ../login.php");
         exit;
     }
 }
