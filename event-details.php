@@ -5,54 +5,7 @@ require_once "includes/auth.php";
 
 $eventId = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
-if (!$eventId) {
-    header("Location: index.php");
-    exit;
-}
-
-$sql = "
-    SELECT
-        e.event_id,
-        e.title,
-        e.description,
-        e.category,
-        e.venue,
-        e.event_date,
-        e.price,
-        e.capacity,
-        (
-            e.capacity - COALESCE(
-                SUM(
-                    CASE
-                        WHEN b.status = 'confirmed'
-                        THEN b.seats
-                        ELSE 0
-                    END
-                ), 0
-            )
-        ) AS seats_left
-    FROM events e
-    LEFT JOIN bookings b
-        ON e.event_id = b.event_id
-    WHERE e.event_id = :event_id
-      AND e.status = 'active'
-    GROUP BY
-        e.event_id,
-        e.title,
-        e.description,
-        e.category,
-        e.venue,
-        e.event_date,
-        e.price,
-        e.capacity
-    LIMIT 1
-";
-
-$stmt = $pdo->prepare($sql);
-$stmt->execute([":event_id" => $eventId]);
-$event = $stmt->fetch();
-
-if (!$event) {
+if (!$eventId || $eventId <= 0) {
     header("Location: index.php");
     exit;
 }
@@ -60,6 +13,63 @@ if (!$event) {
 function escapeOutput($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
 }
+
+try {
+    $sql = "
+        SELECT
+            e.event_id,
+            e.title,
+            e.description,
+            e.category,
+            e.venue,
+            e.event_date,
+            e.price,
+            e.capacity,
+            (
+                e.capacity - COALESCE(
+                    SUM(
+                        CASE
+                            WHEN b.status = 'confirmed'
+                            THEN b.seats
+                            ELSE 0
+                        END
+                    ), 0
+                )
+            ) AS seats_left
+        FROM events e
+        LEFT JOIN bookings b
+            ON e.event_id = b.event_id
+        WHERE e.event_id = :event_id
+          AND e.status = 'active'
+        GROUP BY
+            e.event_id,
+            e.title,
+            e.description,
+            e.category,
+            e.venue,
+            e.event_date,
+            e.price,
+            e.capacity
+        LIMIT 1
+    ";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([":event_id" => $eventId]);
+    $event = $stmt->fetch();
+
+} catch (PDOException $e) {
+    error_log($e->getMessage());
+    die("Unable to load event details. Please try again later.");
+}
+
+if (!$event) {
+    header("Location: index.php");
+    exit;
+}
+
+$seatsLeft = max(0, (int)$event["seats_left"]);
+$isFutureEvent = strtotime($event["event_date"]) > time();
+$isAvailable = $seatsLeft > 0 && $isFutureEvent;
 ?>
 
 <!DOCTYPE html>
@@ -116,6 +126,7 @@ function escapeOutput($value) {
     <div class="card event-card shadow">
 
         <div class="event-header">
+
             <span class="badge bg-light text-primary mb-3">
                 <?php echo escapeOutput($event["category"]); ?>
             </span>
@@ -127,6 +138,7 @@ function escapeOutput($value) {
             <p class="mb-0">
                 <?php echo escapeOutput($event["venue"]); ?>
             </p>
+
         </div>
 
         <div class="event-info">
@@ -141,6 +153,7 @@ function escapeOutput($value) {
 
             <div class="info-item">
                 <strong>Event Date & Time:</strong><br>
+
                 <?php
                 echo date(
                     "F j, Y - h:i A",
@@ -156,6 +169,7 @@ function escapeOutput($value) {
 
             <div class="info-item">
                 <strong>Ticket Price:</strong><br>
+
                 <?php
                 echo ((float)$event["price"] == 0)
                     ? "Free"
@@ -165,15 +179,22 @@ function escapeOutput($value) {
 
             <div class="info-item">
                 <strong>Available Seats:</strong><br>
-                <?php echo (int)$event["seats_left"]; ?>
+
+                <?php echo $seatsLeft; ?>
+
+                <?php if ($seatsLeft === 0): ?>
+                    <span class="badge bg-danger ms-2">
+                        Sold Out
+                    </span>
+                <?php endif; ?>
+
             </div>
 
             <hr>
 
             <?php if (isStudent()): ?>
 
-                <?php if ((int)$event["seats_left"] > 0 &&
-                          strtotime($event["event_date"]) > time()): ?>
+                <?php if ($isAvailable): ?>
 
                     <a href="booking.php?event_id=<?php echo (int)$event["event_id"]; ?>"
                        class="btn btn-primary btn-lg">

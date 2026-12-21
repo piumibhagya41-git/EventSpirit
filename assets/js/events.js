@@ -20,6 +20,12 @@ app.controller("EventsController", function ($scope, $http) {
     // Selected category
     $scope.selectedCategory = "";
 
+    // Selected date
+    $scope.selectedDate = "";
+
+    // Selected price type
+    $scope.selectedPriceType = "";
+
     // Sorting options
     $scope.sortField = "event_date";
     $scope.reverseSort = false;
@@ -28,13 +34,21 @@ app.controller("EventsController", function ($scope, $http) {
     $http.get("api/events.php")
         .then(function (response) {
 
-            if (response.data.success) {
+            if (
+                response.data &&
+                response.data.success === true &&
+                Array.isArray(response.data.events)
+            ) {
 
                 $scope.events = response.data.events;
 
             } else {
 
-                $scope.errorMessage = "Unable to load events.";
+                $scope.events = [];
+
+                $scope.errorMessage =
+                    response.data.message ||
+                    "Unable to load events.";
 
             }
 
@@ -43,12 +57,14 @@ app.controller("EventsController", function ($scope, $http) {
         })
         .catch(function (error) {
 
+            $scope.events = [];
+
             $scope.errorMessage =
                 "Something went wrong while loading events.";
 
             $scope.loading = false;
 
-            console.error(error);
+            console.error("Events API Error:", error);
 
         });
 
@@ -60,6 +76,67 @@ app.controller("EventsController", function ($scope, $http) {
         }
 
         return event.category === $scope.selectedCategory;
+
+    };
+
+    // Filter events by date
+    $scope.dateFilter = function (event) {
+
+        if (!$scope.selectedDate) {
+            return true;
+        }
+
+        if (!event.event_date) {
+            return false;
+        }
+
+        // Convert selected date to YYYY-MM-DD
+        var selectedDate = $scope.selectedDate;
+
+        if (selectedDate instanceof Date) {
+
+            var year = selectedDate.getUTCFullYear();
+
+            var month = String(
+                selectedDate.getUTCMonth() + 1
+            ).padStart(2, "0");
+
+            var day = String(
+                selectedDate.getUTCDate()
+            ).padStart(2, "0");
+
+            selectedDate = year + "-" + month + "-" + day;
+        }
+
+        // Get event date from database
+        var eventDate = String(event.event_date).substring(0, 10);
+
+        return eventDate === selectedDate;
+
+    };
+
+    // Filter events by free or paid
+    $scope.priceFilter = function (event) {
+
+        if ($scope.selectedPriceType === "") {
+            return true;
+        }
+
+        var price = Number(event.price);
+
+        if (!Number.isFinite(price) || price < 0) {
+            return false;
+        }
+
+        if ($scope.selectedPriceType === "free") {
+            return price === 0;
+        }
+
+        if ($scope.selectedPriceType === "paid") {
+            return price > 0;
+        }
+
+        return true;
 
     };
 

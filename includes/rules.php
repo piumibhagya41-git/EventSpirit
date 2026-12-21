@@ -4,7 +4,7 @@
 // Maximum booking seats
 define("MAX_BOOKING_SEATS", 6);
 
-// Cancellation period
+// Cancellation period in hours
 define("CANCELLATION_HOURS", 24);
 
 // Discount tiers
@@ -29,6 +29,17 @@ define("DISCOUNT_TIERS", [
 // Calculate discount percentage
 function getDiscountPercent($seats) {
 
+    $seats = filter_var($seats, FILTER_VALIDATE_INT);
+
+    // Reject invalid seat counts
+    if (
+        $seats === false ||
+        $seats < 1 ||
+        $seats > MAX_BOOKING_SEATS
+    ) {
+        return null;
+    }
+
     foreach (DISCOUNT_TIERS as $tier) {
 
         if (
@@ -39,5 +50,5 @@ function getDiscountPercent($seats) {
         }
     }
 
-    return 0;
+    return null;
 }

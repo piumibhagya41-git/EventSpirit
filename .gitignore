@@ -4,16 +4,32 @@
 .env.*
 !.env.example
 
+# Private configuration files
+config.php
+test_db.php
+
 # Log files
 *.log
 
 # Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Dependencies
 vendor/
+node_modules/
 
-# Private configuration files
-config.php
-test_db.php
+# IDE and editor files
+.vscode/
+.idea/
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.old
+*~
+
+# Database backups
+*.sql.backup
+*.sql.gz

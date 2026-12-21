@@ -3,12 +3,14 @@
 
 require_once "../includes/db.php";
 
-// Return data in JSON format
+// Set JSON response header
 header("Content-Type: application/json; charset=UTF-8");
 
 try {
 
-    // Get active upcoming events and calculate remaining seats
+    // Get active upcoming events
+    // Calculate remaining seats using confirmed bookings
+
     $sql = "
         SELECT
             e.event_id,
@@ -20,7 +22,8 @@ try {
             e.price,
             e.capacity,
 
-            (
+            GREATEST(
+                0,
                 e.capacity - COALESCE(
                     SUM(
                         CASE
@@ -28,7 +31,8 @@ try {
                             THEN b.seats
                             ELSE 0
                         END
-                    ), 0
+                    ),
+                    0
                 )
             ) AS seats_left
 
@@ -57,20 +61,43 @@ try {
 
     $events = $stmt->fetchAll();
 
-    // Return events as JSON
-    echo json_encode([
+    // Return successful JSON response
+    $response = [
         "success" => true,
         "events" => $events
-    ]);
+    ];
+
+    echo json_encode(
+        $response,
+        JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+    );
 
 } catch (PDOException $e) {
+
+    // Log database error
+    error_log("Events API database error: " . $e->getMessage());
 
     http_response_code(500);
 
     echo json_encode([
         "success" => false,
-        "message" => "Unable to load events."
+        "message" => "Unable to load events. Please try again later.",
+        "events" => []
     ]);
+
+} catch (Throwable $e) {
+
+    // Log unexpected error
+    error_log("Events API error: " . $e->getMessage());
+
+    http_response_code(500);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "An unexpected error occurred.",
+        "events" => []
+    ]);
+
 }
 
 ?>
