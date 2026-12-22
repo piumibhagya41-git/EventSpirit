@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EventSpirit – Campus Event Booking System
 
 ## 1. Project Description
@@ -309,3 +310,7 @@ Remaining work:
 **Project Type:** Campus Event Booking System
 
 **Project:** Individual Web Application Development Assignment
+=======
+# EventSpirit
+Campus Event Booking System
+>>>>>>> origin/main
