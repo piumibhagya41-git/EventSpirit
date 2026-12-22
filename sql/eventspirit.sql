@@ -17,6 +17,7 @@ CREATE TABLE `users` (
     `email` VARCHAR(120) NOT NULL,
     `password_hash` VARCHAR(255) NOT NULL,
     `role` ENUM('student', 'admin') NOT NULL DEFAULT 'student',
+    `status` ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
 
     PRIMARY KEY (`user_id`),
     UNIQUE KEY `email` (`email`)
@@ -92,16 +93,19 @@ CREATE TABLE `bookings` (
 -- -----------------------------------------------------
 
 INSERT INTO `users`
-(`user_id`, `name`, `email`, `password_hash`, `role`)
+(`user_id`, `name`, `email`, `password_hash`, `role`, `status`)
 VALUES
 (1, 'System Administrator', 'admin@eventspirit.test',
-'$2y$12$a5HEOAMunANVPDGhgMMCqO1hdliV6pwHmg./FkVb0.2VwoPAVLRJC', 'admin'),
+'$2y$12$a5HEOAMunANVPDGhgMMCqO1hdliV6pwHmg./FkVb0.2VwoPAVLRJC',
+'admin', 'active'),
 
 (2, 'Test Student One', 'student1@eventspirit.test',
-'$2y$12$0fUCWY6j8peZFicA7uVX5.9cJM9uu7Ah13NJ/HuHsngwQNHYUkuSi', 'student'),
+'$2y$12$0fUCWY6j8peZFicA7uVX5.9cJM9uu7Ah13NJ/HuHsngwQNHYUkuSi',
+'student', 'active'),
 
 (3, 'Test Student Two', 'student2@eventspirit.test',
-'$2y$12$0fUCWY6j8peZFicA7uVX5.9cJM9uu7Ah13NJ/HuHsngwQNHYUkuSi', 'student');
+'$2y$12$0fUCWY6j8peZFicA7uVX5.9cJM9uu7Ah13NJ/HuHsngwQNHYUkuSi',
+'student', 'active');
 
 -- -----------------------------------------------------
 -- Sample Data: events

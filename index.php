@@ -1,8 +1,6 @@
 
 <?php
-
 require_once "includes/auth.php";
-
 ?>
 
 <!DOCTYPE html>
@@ -21,50 +19,27 @@ require_once "includes/auth.php";
         rel="stylesheet"
     >
 
-    <style>
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
 
-        body {
-            background-color: #f4f7fb;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #0f4c81, #1976d2);
-            color: white;
-            padding: 55px 20px;
-            text-align: center;
-        }
-
-        .event-card {
-            height: 100%;
-            transition: 0.3s;
-        }
-
-        .event-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .event-price {
-            color: #0d6efd;
-            font-weight: bold;
-        }
-
-        #events {
-            scroll-margin-top: 20px;
-        }
-
-    </style>
+    <!-- EventSpirit Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
 
 <body ng-controller="EventsController">
 
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark">
 
         <div class="container">
 
             <a class="navbar-brand" href="index.php">
-                EventSpirit
+                <i class="bi bi-calendar-event"></i>
+                Event<span>Spirit</span>
             </a>
 
             <button
@@ -82,22 +57,18 @@ require_once "includes/auth.php";
 
             <div class="collapse navbar-collapse" id="mainNavbar">
 
-                <ul class="navbar-nav me-auto">
+                <ul class="navbar-nav me-auto ms-lg-4">
 
                     <li class="nav-item">
-
                         <a class="nav-link active" href="index.php">
                             Home
                         </a>
-
                     </li>
 
                     <li class="nav-item">
-
                         <a class="nav-link" href="#events">
                             Events
                         </a>
-
                     </li>
 
                 </ul>
@@ -109,6 +80,7 @@ require_once "includes/auth.php";
                         <a href="admin/dashboard.php"
                            class="btn btn-outline-light btn-sm">
 
+                            <i class="bi bi-speedometer2"></i>
                             Admin Dashboard
 
                         </a>
@@ -116,6 +88,7 @@ require_once "includes/auth.php";
                         <a href="logout.php"
                            class="btn btn-danger btn-sm">
 
+                            <i class="bi bi-box-arrow-right"></i>
                             Logout
 
                         </a>
@@ -176,198 +149,323 @@ require_once "includes/auth.php";
 
     </nav>
 
+
     <!-- Hero Section -->
     <section class="hero">
 
-        <h1>Welcome to EventSpirit!</h1>
+        <div class="container">
 
-        <p class="lead">
-            Discover and book exciting university events.
-        </p>
+            <div class="hero-content">
 
-        <a href="#events" class="btn btn-light mt-2">
-            Explore Events
-        </a>
+                <span class="hero-label">
+                    <i class="bi bi-stars"></i>
+                    Discover Campus Experiences
+                </span>
+
+                <h1>
+                    Welcome to <br>
+                    EventSpirit!
+                </h1>
+
+                <p>
+                    Discover exciting university events,
+                    connect with your campus community
+                    and create unforgettable memories.
+                </p>
+
+                <a href="#events" class="btn">
+
+                    Explore Events
+                    <i class="bi bi-arrow-right ms-2"></i>
+
+                </a>
+
+            </div>
+
+        </div>
 
     </section>
 
+
     <!-- Events Section -->
-    <div class="container my-5" id="events">
+    <section id="events">
 
-        <h2 class="text-center mb-4">
-            Upcoming Events
-        </h2>
+        <div class="container">
 
-        <!-- Search and Filters -->
-        <div class="row mb-3">
+            <!-- Section Heading -->
+            <div class="text-center mb-4">
 
-            <!-- Search -->
-            <div class="col-md-6 mb-2">
+                <span class="section-label">
+                    EXPLORE AND DISCOVER
+                </span>
 
-                <input
-                    type="text"
-                    class="form-control"
-                    placeholder="Search events by title, description or venue..."
-                    ng-model="searchText">
+                <h2>
+                    Upcoming Events
+                </h2>
 
-            </div>
-
-            <!-- Category Filter -->
-            <div class="col-md-3 mb-2">
-
-                <select
-                    class="form-select"
-                    ng-model="selectedCategory">
-
-                    <option value="">All Categories</option>
-                    <option value="Workshop">Workshop</option>
-                    <option value="Entertainment">Entertainment</option>
-                    <option value="Seminar">Seminar</option>
-
-                </select>
+                <p class="text-muted">
+                    Find the perfect event and be part of something exciting.
+                </p>
 
             </div>
 
-            <!-- Date Filter -->
-            <div class="col-md-3 mb-2">
 
-                <input
-                    type="date"
-                    class="form-control"
-                    ng-model="selectedDate"
-                    ng-model-options="{ timezone: 'UTC' }">
+            <!-- Search and Filters -->
+            <div class="filter-panel">
+
+                <div class="row g-3">
+
+                    <!-- Search -->
+                    <div class="col-lg-4 col-md-6">
+
+                        <label class="form-label">
+                            <i class="bi bi-search"></i>
+                            Search Events
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Search by title, description or venue..."
+                            ng-model="searchText">
+
+                    </div>
+
+
+                    <!-- Category -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label class="form-label">
+                            Category
+                        </label>
+
+                        <select
+                            class="form-select"
+                            ng-model="selectedCategory">
+
+                            <option value="">All Categories</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Seminar">Seminar</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Date -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label class="form-label">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            ng-model="selectedDate"
+                            ng-model-options="{ timezone: 'UTC' }">
+
+                    </div>
+
+
+                    <!-- Price -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label class="form-label">
+                            Price
+                        </label>
+
+                        <select
+                            class="form-select"
+                            ng-model="selectedPriceType">
+
+                            <option value="">All Prices</option>
+                            <option value="free">Free Events</option>
+                            <option value="paid">Paid Events</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Sorting -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label class="form-label">
+                            Sort By
+                        </label>
+
+                        <select
+                            class="form-select"
+                            ng-model="sortField"
+                            ng-change="reverseSort = false">
+
+                            <option value="event_date">Date</option>
+                            <option value="price">Price</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
 
             </div>
 
-            <!-- Price Filter -->
-            <div class="col-md-3 mb-2">
 
-                <select
-                    class="form-select"
-                    ng-model="selectedPriceType">
+            <!-- Loading Message -->
+            <div ng-if="loading" class="text-center py-5">
 
-                    <option value="">All Prices</option>
-                    <option value="free">Free Events</option>
-                    <option value="paid">Paid Events</option>
+                <div class="spinner-border text-primary"
+                     role="status">
 
-                </select>
+                    <span class="visually-hidden">
+                        Loading...
+                    </span>
 
-            </div>
+                </div>
 
-            <!-- Sorting -->
-            <div class="col-md-3 mb-2">
-
-                <select
-                    class="form-select"
-                    ng-model="sortField"
-                    ng-change="reverseSort = false">
-
-                    <option value="event_date">Sort by Date</option>
-                    <option value="price">Sort by Price</option>
-
-                </select>
+                <p class="mt-3 text-muted">
+                    Loading upcoming events...
+                </p>
 
             </div>
 
-        </div>
 
-        <!-- Loading Message -->
-        <div ng-if="loading" class="text-center">
+            <!-- Error Message -->
+            <div ng-if="errorMessage"
+                 class="alert alert-danger mt-4">
 
-            <p>Loading events...</p>
+                <i class="bi bi-exclamation-triangle"></i>
+                {{ errorMessage }}
 
-        </div>
+            </div>
 
-        <!-- Error Message -->
-        <div ng-if="errorMessage" class="alert alert-danger">
 
-            {{ errorMessage }}
-
-        </div>
-
-        <!-- Event Cards -->
-        <div
-            class="row g-4"
-            ng-if="!loading && !errorMessage">
-
+            <!-- Event Cards -->
             <div
-                class="col-md-4"
-                ng-repeat="event in events
-                | filter:searchText
-                | filter:categoryFilter
-                | filter:dateFilter
-                | filter:priceFilter
-                | orderBy:sortField:reverseSort">
+                class="row g-4 mt-2"
+                ng-if="!loading && !errorMessage">
 
-                <div class="card shadow-sm event-card">
+                <div
+                    class="col-lg-4 col-md-6"
+                    ng-repeat="event in events
+                    | filter:searchText
+                    | filter:categoryFilter
+                    | filter:dateFilter
+                    | filter:priceFilter
+                    | orderBy:sortField:reverseSort">
 
-                    <div class="card-body">
+                    <div class="card event-card">
 
-                        <span class="badge bg-primary">
-                            {{ event.category }}
-                        </span>
+                        <!-- Event Image -->
+                        <img
+                            ng-src="{{ event.category === 'Workshop'
+                                ? 'assets/images/workshop.jpg'
+                                : (event.category === 'Entertainment'
+                                    ? 'assets/images/music-festival.jpg'
+                                    : 'assets/images/seminar.jpg') }}"
+                            class="event-image"
+                            alt="{{ event.category }} event"
+                            loading="lazy"
+                        >
 
-                        <h5 class="card-title mt-3">
-                            {{ event.title }}
-                        </h5>
+                        <div class="card-body">
 
-                        <p class="text-muted">
-                            {{ event.description }}
-                        </p>
+                            <!-- Category and Availability -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
 
-                        <p>
-                            <strong>Venue:</strong>
-                            {{ event.venue }}
-                        </p>
+                                <span class="badge bg-primary">
+                                    {{ event.category }}
+                                </span>
 
-                        <p>
-                            <strong>Date:</strong>
-                            {{ event.event_date | date:'medium' }}
-                        </p>
+                                <span
+                                    ng-if="event.seats_left == 0"
+                                    class="badge bg-danger">
 
-                        <p class="event-price">
+                                    Sold Out
 
-                            <span ng-if="event.price > 0">
-                                Rs. {{ event.price }}
-                            </span>
+                                </span>
 
-                            <span ng-if="event.price == 0">
-                                Free
-                            </span>
+                                <span
+                                    ng-if="event.seats_left > 0"
+                                    class="badge bg-success">
 
-                        </p>
+                                    Available
 
-                        <p>
-                            <strong>Seats Available:</strong>
-                            {{ event.seats_left }}
-                        </p>
+                                </span>
 
-                        <span
-                            ng-if="event.seats_left == 0"
-                            class="badge bg-danger">
+                            </div>
 
-                            Sold Out
 
-                        </span>
+                            <!-- Event Title -->
+                            <h5 class="card-title">
+                                {{ event.title }}
+                            </h5>
 
-                        <span
-                            ng-if="event.seats_left > 0"
-                            class="badge bg-success">
 
-                            Available
+                            <!-- Description -->
+                            <p class="card-text">
 
-                        </span>
+                                {{ event.description }}
 
-                        <!-- View Details Button -->
-                        <div class="mt-3">
+                            </p>
 
-                            <a
-                                ng-href="event-details.php?id={{ event.event_id }}"
-                                class="btn btn-primary w-100">
 
-                                View Details
+                            <!-- Event Details -->
+                            <div class="event-details">
 
-                            </a>
+                                <p>
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    <strong>Venue:</strong>
+                                    {{ event.venue }}
+                                </p>
+
+                                <p>
+                                    <i class="bi bi-calendar3"></i>
+
+                                    <strong>Date:</strong>
+                                    {{ event.event_date | date:'medium' }}
+                                </p>
+
+                                <p>
+                                    <i class="bi bi-people"></i>
+
+                                    <strong>Seats Available:</strong>
+                                    {{ event.seats_left }}
+                                </p>
+
+                            </div>
+
+
+                            <!-- Price and View Details -->
+                            <div class="event-card-bottom">
+
+                                <div class="event-price">
+
+                                    <span ng-if="event.price > 0">
+                                        Rs. {{ event.price }}
+                                    </span>
+
+                                    <span ng-if="event.price == 0">
+                                        Free
+                                    </span>
+
+                                </div>
+
+
+                                <!-- View Details Button -->
+                                <a
+                                    ng-href="event-details.php?id={{ event.event_id }}"
+                                    class="btn btn-primary view-event-btn">
+
+                                    View Details
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </a>
+
+                            </div>
 
                         </div>
 
@@ -377,34 +475,57 @@ require_once "includes/auth.php";
 
             </div>
 
+
+            <!-- No Events Message -->
+            <div
+                class="text-center mt-5"
+                ng-if="!loading && !errorMessage &&
+                (events
+                | filter:searchText
+                | filter:categoryFilter
+                | filter:dateFilter
+                | filter:priceFilter).length === 0">
+
+                <i class="bi bi-calendar-x display-4 text-muted"></i>
+
+                <h5 class="mt-3">
+                    No Events Found
+                </h5>
+
+                <p class="text-muted">
+                    Try changing your search or filter options.
+                </p>
+
+            </div>
+
         </div>
 
-        <!-- No Events Message -->
-        <div
-            class="text-center mt-4"
-            ng-if="!loading && !errorMessage &&
-            (events
-            | filter:searchText
-            | filter:categoryFilter
-            | filter:dateFilter
-            | filter:priceFilter).length === 0">
+    </section>
 
-            <p class="text-muted">
-                No events found.
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="container">
+
+            <h4>
+                <i class="bi bi-calendar-event"></i>
+                EventSpirit
+            </h4>
+
+            <p>
+                Campus Event Booking System
+            </p>
+
+            <p class="footer-copy">
+                &copy; <?php echo date("Y"); ?>
+                EventSpirit. All Rights Reserved.
             </p>
 
         </div>
 
-    </div>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white text-center p-3">
-
-        <p class="mb-0">
-            EventSpirit - Campus Event Booking System
-        </p>
-
     </footer>
+
 
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

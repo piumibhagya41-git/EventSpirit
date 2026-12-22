@@ -1,0 +1,303 @@
+
+/* ========================================
+   EventSpirit - Modern UI Design
+   ======================================== */
+
+:root {
+    --primary: #0876e8;
+    --primary-dark: #0759b7;
+    --navy: #06234b;
+    --navy-light: #0b3266;
+    --background: #f1f6ff;
+    --text-dark: #14243d;
+    --text-muted: #64748b;
+    --white: #ffffff;
+    --success: #16a34a;
+    --border: #dce5f1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-dark);
+}
+
+/* Navigation Bar */
+
+.navbar {
+    background: var(--navy) !important;
+    padding: 14px 3%;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    color: var(--white) !important;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand span {
+    color: #20a9f5;
+}
+
+.navbar .nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+    padding: 10px 18px !important;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    background: var(--primary);
+    color: white !important;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 370px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 55px 4%;
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 31, 69, 0.96),
+            rgba(3, 31, 69, 0.75),
+            rgba(3, 31, 69, 0.10)
+        ),
+        url("../images/campus-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 19px;
+    max-width: 450px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.hero .btn {
+    background: var(--primary);
+    border: none;
+    color: white;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.hero .btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Events Section */
+
+#events {
+    padding: 45px 3% 55px;
+    scroll-margin-top: 25px;
+}
+
+#events h2 {
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 34px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Search and Filter Controls */
+
+#events input,
+#events select {
+    min-height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 14px;
+    background: white;
+}
+
+#events input:focus,
+#events select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(8, 118, 232, 0.12);
+}
+
+/* Event Cards */
+
+.event-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #e5ebf3;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(20, 45, 80, 0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(20, 45, 80, 0.16);
+}
+
+.event-card .card-body {
+    padding: 18px;
+}
+
+.event-card .card-title {
+    color: #111827;
+    font-size: 20px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.event-card .card-text {
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.event-card img,
+.event-card .event-image {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+}
+
+.event-price {
+    color: #0759b7;
+    font-weight: 800;
+    font-size: 23px;
+}
+
+.event-card .btn-primary {
+    width: 100%;
+    background: var(--primary);
+    border: none;
+    border-radius: 9px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+.event-card .btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+/* Availability Labels */
+
+.event-card .badge {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* General Buttons */
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* Loading and Messages */
+
+.alert {
+    border-radius: 10px;
+}
+
+/* Footer */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 30px 3%;
+    text-align: center;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+footer a:hover {
+    color: #20a9f5;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar-brand {
+        font-size: 22px;
+    }
+
+    .hero {
+        min-height: 330px;
+        padding: 45px 6%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    #events {
+        padding: 35px 4%;
+    }
+
+    #events h2 {
+        font-size: 27px;
+    }
+
+    .event-card img,
+    .event-card .event-image {
+        height: 190px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero .btn {
+        padding: 11px 20px;
+    }
+
+    .event-card .card-title {
+        font-size: 18px;
+    }
+}
