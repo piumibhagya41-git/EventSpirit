@@ -55,6 +55,8 @@ try {
 
 }
 
+$adminName = $_SESSION["name"] ?? "Administrator";
+
 ?>
 
 <!DOCTYPE html>
@@ -63,27 +65,251 @@ try {
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Admin Dashboard - EventSpirit</title>
 
+    <!-- Bootstrap CSS -->
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
 
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <style>
+
+        body {
+            background-color: #f4f7fc;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        /* Navigation */
+
+        .admin-navbar {
+            background: #0b1f3a;
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            font-size: 23px;
+            letter-spacing: 0.3px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #dbeafe;
+            font-weight: 500;
+            margin-left: 12px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #60a5fa;
+        }
+
+        /* Main Container */
+
+        .dashboard-container {
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+
+        /* Welcome Banner */
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #0b1f3a, #1d4ed8);
+            color: white;
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        .welcome-banner h2 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .welcome-banner p {
+            color: #dbeafe;
+            margin-bottom: 0;
+        }
+
+        .welcome-icon {
+            font-size: 65px;
+            opacity: 0.9;
+        }
+
+        /* Section Titles */
+
+        .section-title {
+            font-weight: 700;
+            color: #0b1f3a;
+            margin-bottom: 22px;
+        }
+
+        /* Statistics Cards */
+
+        .stat-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            padding: 12px;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.10);
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .icon-purple {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        .icon-orange {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .stat-card h6 {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stat-card h2 {
+            color: #0b1f3a;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        /* Administration Cards */
+
+        .admin-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            height: 100%;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.10);
+        }
+
+        .admin-icon {
+            width: 55px;
+            height: 55px;
+            background: #eaf1ff;
+            color: #1d4ed8;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .admin-card h5 {
+            color: #0b1f3a;
+            font-weight: 700;
+        }
+
+        .admin-card p {
+            color: #64748b;
+            min-height: 48px;
+            line-height: 1.6;
+        }
+
+        .admin-btn {
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-weight: 600;
+        }
+
+        .admin-btn:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        /* Footer */
+
+        .dashboard-footer {
+            text-align: center;
+            color: #94a3b8;
+            padding: 25px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+
+            .welcome-banner {
+                padding: 25px;
+            }
+
+            .welcome-icon {
+                display: none;
+            }
+
+            .dashboard-container {
+                padding-top: 25px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body class="bg-light">
+<body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <nav class="navbar navbar-expand-lg navbar-dark admin-navbar">
 
         <div class="container">
 
             <a class="navbar-brand fw-bold" href="dashboard.php">
-                EventSpirit Admin
+                <i class="bi bi-calendar-event me-2"></i>
+                EventSpirit <span class="text-info">Admin</span>
             </a>
 
             <button
@@ -95,7 +321,9 @@ try {
                 aria-expanded="false"
                 aria-label="Toggle navigation"
             >
+
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse" id="adminNavbar">
@@ -104,36 +332,42 @@ try {
 
                     <li class="nav-item">
                         <a class="nav-link active" href="dashboard.php">
+                            <i class="bi bi-grid me-1"></i>
                             Dashboard
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="events.php">
+                            <i class="bi bi-calendar2-event me-1"></i>
                             Manage Events
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="bookings.php">
+                            <i class="bi bi-ticket-perforated me-1"></i>
                             Bookings
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="manage_users.php">
+                            <i class="bi bi-people me-1"></i>
                             Users
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="../index.php">
+                            <i class="bi bi-house me-1"></i>
                             Home
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link text-warning" href="../logout.php">
+                            <i class="bi bi-box-arrow-right me-1"></i>
                             Logout
                         </a>
                     </li>
@@ -146,52 +380,162 @@ try {
 
     </nav>
 
+
     <!-- Dashboard Content -->
-    <div class="container py-5">
 
-        <div class="mb-4">
+    <main class="container dashboard-container">
 
-            <h2 class="fw-bold">
-                Administrator Dashboard
-            </h2>
+        <!-- Welcome Banner -->
 
-            <p class="text-muted mb-1">
-                Welcome,
-                <?php echo htmlspecialchars($_SESSION["name"] ?? "Administrator", ENT_QUOTES, "UTF-8"); ?>!
-            </p>
+        <section class="welcome-banner">
 
-            <p class="text-muted">
-                Manage campus events, bookings and registered users.
-            </p>
+            <div class="row align-items-center">
 
-        </div>
+                <div class="col-md-9">
+
+                    <h2>
+                        Welcome Back,
+                        <?php echo htmlspecialchars($adminName, ENT_QUOTES, "UTF-8"); ?>!
+                    </h2>
+
+                    <p>
+                        Manage campus events, student bookings and registered users
+                        from your administration dashboard.
+                    </p>
+
+                </div>
+
+                <div class="col-md-3 text-center">
+
+                    <i class="bi bi-person-workspace welcome-icon"></i>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Error Message -->
 
         <?php if (isset($dashboardError)): ?>
 
-            <div class="alert alert-danger">
+            <div class="alert alert-danger" role="alert">
+
+                <i class="bi bi-exclamation-triangle me-2"></i>
+
                 <?php echo htmlspecialchars($dashboardError, ENT_QUOTES, "UTF-8"); ?>
+
             </div>
 
         <?php endif; ?>
 
-        <h4 class="mb-3">Dashboard Summary</h4>
 
-        <div class="row g-4 mb-5">
+        <!-- Dashboard Statistics -->
 
-            <!-- Students -->
-            <div class="col-md-6 col-lg-3">
+        <section class="mb-5">
 
-                <div class="card shadow-sm border-0 h-100">
+            <h4 class="section-title">
+                <i class="bi bi-bar-chart-line me-2"></i>
+                Dashboard Overview
+            </h4>
 
-                    <div class="card-body">
+            <div class="row g-4">
 
-                        <h6 class="text-muted">
-                            Total Students
-                        </h6>
+                <!-- Total Students -->
 
-                        <h2 class="fw-bold text-primary">
-                            <?php echo $totalStudents; ?>
-                        </h2>
+                <div class="col-sm-6 col-lg-3">
+
+                    <div class="stat-card">
+
+                        <div class="card-body">
+
+                            <div class="stat-icon icon-blue">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+
+                            <h6>Total Students</h6>
+
+                            <h2>
+                                <?php echo $totalStudents; ?>
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Total Events -->
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <div class="stat-card">
+
+                        <div class="card-body">
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-calendar-event-fill"></i>
+                            </div>
+
+                            <h6>Total Events</h6>
+
+                            <h2>
+                                <?php echo $totalEvents; ?>
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Active Events -->
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <div class="stat-card">
+
+                        <div class="card-body">
+
+                            <div class="stat-icon icon-purple">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+
+                            <h6>Active Events</h6>
+
+                            <h2>
+                                <?php echo $activeEvents; ?>
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Confirmed Bookings -->
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <div class="stat-card">
+
+                        <div class="card-body">
+
+                            <div class="stat-icon icon-orange">
+                                <i class="bi bi-ticket-perforated-fill"></i>
+                            </div>
+
+                            <h6>Confirmed Bookings</h6>
+
+                            <h2>
+                                <?php echo $totalBookings; ?>
+                            </h2>
+
+                        </div>
 
                     </div>
 
@@ -199,140 +543,91 @@ try {
 
             </div>
 
-            <!-- Events -->
-            <div class="col-md-6 col-lg-3">
+        </section>
 
-                <div class="card shadow-sm border-0 h-100">
 
-                    <div class="card-body">
+        <!-- Administration Section -->
 
-                        <h6 class="text-muted">
-                            Total Events
-                        </h6>
+        <section>
 
-                        <h2 class="fw-bold text-success">
-                            <?php echo $totalEvents; ?>
-                        </h2>
+            <h4 class="section-title">
+                <i class="bi bi-gear me-2"></i>
+                Administration
+            </h4>
 
-                    </div>
+            <div class="row g-4">
 
-                </div>
+                <!-- Manage Events -->
 
-            </div>
+                <div class="col-md-4">
 
-            <!-- Active Events -->
-            <div class="col-md-6 col-lg-3">
+                    <div class="admin-card">
 
-                <div class="card shadow-sm border-0 h-100">
+                        <div class="admin-icon">
+                            <i class="bi bi-calendar2-plus"></i>
+                        </div>
 
-                    <div class="card-body">
+                        <h5>Manage Events</h5>
 
-                        <h6 class="text-muted">
-                            Active Events
-                        </h6>
-
-                        <h2 class="fw-bold text-info">
-                            <?php echo $activeEvents; ?>
-                        </h2>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Bookings -->
-            <div class="col-md-6 col-lg-3">
-
-                <div class="card shadow-sm border-0 h-100">
-
-                    <div class="card-body">
-
-                        <h6 class="text-muted">
-                            Confirmed Bookings
-                        </h6>
-
-                        <h2 class="fw-bold text-warning">
-                            <?php echo $totalBookings; ?>
-                        </h2>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- Admin Menu -->
-        <h4 class="mb-3">Administration</h4>
-
-        <div class="row g-3">
-
-            <div class="col-md-4">
-
-                <div class="card shadow-sm border-0 h-100">
-
-                    <div class="card-body">
-
-                        <h5 class="card-title">
-                            Manage Events
-                        </h5>
-
-                        <p class="card-text text-muted">
-                            Add, edit, cancel and manage campus events.
+                        <p>
+                            Add, edit, cancel and manage all campus events.
                         </p>
 
-                        <a href="events.php" class="btn btn-primary">
+                        <a href="events.php" class="btn admin-btn">
                             Manage Events
+                            <i class="bi bi-arrow-right ms-1"></i>
                         </a>
 
                     </div>
 
                 </div>
 
-            </div>
 
-            <div class="col-md-4">
+                <!-- View Bookings -->
 
-                <div class="card shadow-sm border-0 h-100">
+                <div class="col-md-4">
 
-                    <div class="card-body">
+                    <div class="admin-card">
 
-                        <h5 class="card-title">
-                            View Bookings
-                        </h5>
+                        <div class="admin-icon">
+                            <i class="bi bi-ticket-detailed"></i>
+                        </div>
 
-                        <p class="card-text text-muted">
-                            View and filter student event bookings.
+                        <h5>View Bookings</h5>
+
+                        <p>
+                            View and manage student event bookings and reservations.
                         </p>
 
-                        <a href="bookings.php" class="btn btn-success">
+                        <a href="bookings.php" class="btn admin-btn">
                             View Bookings
+                            <i class="bi bi-arrow-right ms-1"></i>
                         </a>
 
                     </div>
 
                 </div>
 
-            </div>
 
-            <div class="col-md-4">
+                <!-- Manage Users -->
 
-                <div class="card shadow-sm border-0 h-100">
+                <div class="col-md-4">
 
-                    <div class="card-body">
+                    <div class="admin-card">
 
-                        <h5 class="card-title">
-                            Manage Users
-                        </h5>
+                        <div class="admin-icon">
+                            <i class="bi bi-person-gear"></i>
+                        </div>
 
-                        <p class="card-text text-muted">
+                        <h5>Manage Users</h5>
+
+                        <p>
                             View registered students and administrators.
                         </p>
 
-                        <a href="manage_users.php" class="btn btn-info text-white">
-                            View Users
+                        <a href="manage_users.php" class="btn admin-btn">
+                            Manage Users
+                            <i class="bi bi-arrow-right ms-1"></i>
                         </a>
 
                     </div>
@@ -341,9 +636,24 @@ try {
 
             </div>
 
-        </div>
+        </section>
 
-    </div>
+
+        <!-- Footer -->
+
+        <footer class="dashboard-footer">
+
+            <p class="mb-0">
+                &copy; <?php echo date("Y"); ?> EventSpirit.
+                Campus Event Booking System.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Bootstrap JavaScript -->
 
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
