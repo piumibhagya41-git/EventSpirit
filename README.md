@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # EventSpirit – Campus Event Booking System
 
 ## 1. Project Description
@@ -45,16 +44,13 @@ Visitors can browse public events, students can register and manage their bookin
 - Book event seats.
 - View personal bookings.
 - Update personal profile information.
-- Change account password.
 - Cancel eligible bookings.
 - Receive discounts based on the number of seats booked.
 
 ### 4.3 Administrator
 - Login to the administrator dashboard.
 - View dashboard information.
-- Add new events.
-- Edit existing events.
-- Cancel events.
+- Add, edit, cancel, and manage events.
 - Delete events without booking history.
 - View and filter all bookings.
 - View registered users.
@@ -88,17 +84,14 @@ Visitors can browse public events, students can register and manage their bookin
 ## 6. Business Rules
 
 ### 6.1 Booking Rules
-
 - Only registered and logged-in students can book event seats.
 - Students can book between 1 and 6 seats per booking.
 - Students cannot make duplicate confirmed bookings for the same event.
 - Bookings are allowed only for active and upcoming events.
 - The system checks available seats before confirming a booking.
-- The requested seat count cannot exceed available seats.
-- Booking information is stored in the database.
+- Requested seats cannot exceed available seats.
 - A unique booking reference is generated for each booking.
-- Seat availability is updated according to confirmed and cancelled bookings.
-- Database transactions are used to help prevent overbooking.
+- Database transactions help prevent overbooking.
 
 ### 6.2 Discount Rules
 
@@ -108,12 +101,9 @@ Visitors can browse public events, students can register and manage their bookin
 | 3–4 | 10% |
 | 5–6 | 15% |
 
-Discounts are calculated based on the total ticket price.
-
-Free events have a total booking price of LKR 0.
+Discounts are calculated based on the total ticket price. Free events have a total booking price of LKR 0.
 
 ### 6.3 Cancellation Rules
-
 - Students can cancel eligible bookings up to 24 hours before the event.
 - Cancelled booking seats are returned to the available seat count.
 - When an administrator cancels an event, its confirmed bookings are also cancelled.
@@ -121,8 +111,7 @@ Free events have a total booking price of LKR 0.
 - Events with booking history cannot be permanently deleted.
 
 ### 6.4 Event Management Rules
-
-- Event title, description, category, venue, date, capacity, and price are validated.
+- Event details are validated before saving.
 - Event dates must be in the future when creating or updating an event.
 - Event capacity must be a positive number.
 - Event price cannot be negative.
@@ -138,9 +127,7 @@ Main database tables:
 - `events` – Stores campus event information.
 - `bookings` – Stores student booking information.
 
-The system uses MySQL with PDO for database connectivity and prepared statements.
-
-Primary keys and foreign key relationships are used to maintain database integrity.
+The system uses MySQL with PDO for database connectivity and prepared statements. Primary keys and foreign key relationships help maintain database integrity.
 
 ## 8. Development Tools
 
@@ -151,46 +138,21 @@ Primary keys and foreign key relationships are used to maintain database integri
 - phpMyAdmin
 - Git
 - GitHub
-- Web Browser
+- Web Browsers
 
 ## 9. Project Folder Structure
 
 ```text
 EventSpirit/
-│
 ├── admin/
-│   ├── dashboard.php
-│   ├── events.php
-│   ├── addevent.php
-│   ├── editevent.php
-│   ├── cancelevent.php
-│   ├── deleteevent.php
-│   ├── bookings.php
-│   └── manage_users.php
-│
 ├── api/
-│   └── events.php
-│
 ├── assets/
 │   ├── css/
 │   ├── js/
-│   │   └── events.js
 │   └── images/
-│
 ├── includes/
-│   ├── db.php
-│   ├── auth.php
-│   └── rules.php
-│
 ├── sql/
-│   └── eventspirit.sql
-│
 ├── student/
-│   ├── dashboard.php
-│   ├── mybookings.php
-│   ├── cancelbooking.php
-│   └── profile.php
-│
 ├── config.php
 ├── config.sample.php
 ├── index.php
@@ -205,7 +167,6 @@ EventSpirit/
 ## 10. Installation and Setup
 
 ### Requirements
-
 - XAMPP
 - Visual Studio Code
 - Web Browser
@@ -218,15 +179,12 @@ Copy the EventSpirit project folder into:
 
 ### Step 2 – Start XAMPP
 
-Open XAMPP Control Panel and start:
-
-- Apache
-- MySQL
+Start Apache and MySQL using XAMPP Control Panel.
 
 ### Step 3 – Create the Database
 
 1. Open phpMyAdmin.
-2. Create a database named `eventspirit_db` if it does not already exist.
+2. Create a database named `eventspirit_db`.
 3. Select the database.
 4. Open the Import tab.
 5. Select `sql/eventspirit.sql`.
@@ -234,40 +192,33 @@ Open XAMPP Control Panel and start:
 
 ### Step 4 – Configure Database Connection
 
-1. Open the project folder in Visual Studio Code.
-2. Make a copy of `config.sample.php`.
-3. Rename the copied file to `config.php`.
-4. Open `config.php`.
-5. Enter the correct local database settings.
+1. Copy `config.sample.php`.
+2. Rename the copied file to `config.php`.
+3. Enter the correct local database settings.
 
 Example local settings:
 
 ```php
 <?php
-
 define("DB_HOST", "localhost");
 define("DB_NAME", "eventspirit_db");
 define("DB_USER", "root");
 define("DB_PASS", "");
-
 ```
 
 Update these values according to your local MySQL configuration.
 
-**Important:** Do not upload your private `config.php` file or database passwords to a public GitHub repository. The sample configuration can be shared without private credentials.
+**Important:** Do not upload private database credentials or `config.php` to a public repository.
 
 ### Step 5 – Run the Application
 
-Open a web browser and enter:
+Open:
 
 `http://localhost/EventSpirit/`
-
-The EventSpirit application should now open.
 
 ## 11. Project Scope
 
 The project focuses on:
-
 - Campus event discovery.
 - Student registration and authentication.
 - Online seat booking.
@@ -277,40 +228,54 @@ The project focuses on:
 - Administrator event management.
 - Administrator booking and user management.
 
-Online payment processing and mobile application development are outside the current project scope.
+Real payment gateway integration and mobile application development are outside the current project scope.
 
 ## 12. Security and Validation
 
-- Passwords are stored using password hashing.
-- PDO prepared statements are used for database operations.
-- Role-based access control is implemented.
-- CSRF token validation is used for protected form submissions.
-- Server-side validation is performed for important user inputs.
-- Client-side JavaScript validation is used for supported forms.
-- Output escaping is used to help prevent cross-site scripting.
-- Booking operations use database transactions.
-- Account status is checked for protected access.
+- Password hashing.
+- PDO prepared statements.
+- Role-based access control.
+- CSRF token validation.
+- Server-side input validation.
+- Client-side validation where appropriate.
+- Output escaping.
+- Database transactions for booking operations.
+- Account status verification.
 
-## 13. Project Status
+## 13. Testing Summary
 
-**Development Phase – Core system features have been implemented.**
+The following tests have been reported as completed:
 
-Remaining work:
+- Public home page and event browsing.
+- Student registration, login, and logout.
+- Student dashboard and profile.
+- Event details and booking.
+- Booking cancellation.
+- Administrator dashboard and management features.
+- Access control and security checks.
+- Responsive user interface.
+- No matching events validation.
+- Duplicate active booking prevention.
+- Maximum booking seat limit.
+- Insufficient seat capacity validation.
+- Browser compatibility checks using Chrome, Microsoft Edge, and Firefox.
 
-- Complete the final SRS requirements review.
-- Finalize project documentation.
-- Finalize Git repository updates.
-- Perform complete system testing.
-- Verify the system against the original assignment instructions and SRS requirements.
+Individual test results are documented separately in the final testing report.
+
+## 14. Project Status
+
+**Development and testing:** Core system implementation and the reported functional testing activities have been completed.
+
+The project is prepared for final demonstration and viva evaluation.
+
+## 15. GitHub Repository
+
+**Repository:** https://github.com/piumibhagya41-git/EventSpirit
+
+The repository contains the EventSpirit project source code and development history.
 
 ---
 
-**Project Name:** EventSpirit
-
-**Project Type:** Campus Event Booking System
-
+**Project Name:** EventSpirit  
+**Project Type:** Campus Event Booking System  
 **Project:** Individual Web Application Development Assignment
-=======
-# EventSpirit
-Campus Event Booking System
->>>>>>> origin/main
